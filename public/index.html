@@ -1,9 +1,48 @@
 <!doctype html>
-<html>
+<html lang="tr">
 <head>
-  <title>Çalışıyor</title>
+<meta charset="utf-8">
+<title>Yatırım Paneli PRO</title>
+<style>
+body{margin:0;background:#050b15;color:white;font-family:Arial}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+h1{color:#36f37b}
+.card{background:#0f1d32;padding:15px;border-radius:10px;margin:10px 0}
+button{padding:10px;border:none;border-radius:6px;background:#16a34a;color:white;cursor:pointer}
+input{padding:10px;width:100%;margin-top:5px}
+</style>
 </head>
-<body style="background:black;color:white;text-align:center;margin-top:100px">
-  <h1>🚀 SİSTEM ÇALIŞIYOR</h1>
+
+<body>
+<div class="wrap">
+<h1>🚀 YATIRIM PANELİ</h1>
+
+<div class="card">
+<label>Tutar (TL)</label>
+<input id="amount" value="1000">
+<button onclick="load()">Analiz Et</button>
+</div>
+
+<div id="coins"></div>
+
+</div>
+
+<script>
+async function load(){
+let r=await fetch('/api/crypto')
+let j=await r.json()
+let html=''
+j.data.forEach(c=>{
+html+=`
+<div class="card">
+<b>${c.symbol}</b><br>
+Fiyat: ${c.lastPrice}<br>
+Öneri: ${c.signal.action}<br>
+Alış: ${c.signal.buyLimit.toFixed(6)}<br>
+</div>`
+})
+document.getElementById('coins').innerHTML=html
+}
+</script>
 </body>
 </html>
