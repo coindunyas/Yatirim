@@ -5,275 +5,222 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yatırım Paneli PRO</title>
 <style>
-:root{--bg:#050b15;--panel:#0f1d32;--border:#29415f;--text:#e7f0ff;--muted:#8fa6c7;--green:#36f37b;--blue:#4ea3ff;--orange:#ffb020;--red:#ff5c66}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:linear-gradient(180deg,#071426,#050b15);color:var(--text)}
-.wrap{max-width:1350px;margin:auto;padding:20px}
-h1{margin:0;font-size:30px}.green{color:var(--green)}
-.sub{color:#b9c9e4;margin-top:8px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
-.tab{padding:14px;border:1px solid var(--border);border-radius:14px;text-align:center;font-weight:900;cursor:pointer;background:#0f1d32}
-.tab.active{border-color:var(--green);color:var(--green)}
-.box,.card{background:#0f1d32;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+body{margin:0;background:#050b15;color:white;font-family:Arial}
+.wrap{max-width:1300px;margin:auto;padding:20px}
+h1{color:#36f37b}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.tab{background:#0f1d32;border:1px solid #29415f;border-radius:14px;padding:15px;text-align:center;font-weight:900;cursor:pointer}
+.tab.active{border-color:#36f37b;color:#36f37b}
+.box,.card{background:#0f1d32;border:1px solid #29415f;border-radius:14px;padding:16px;margin:12px 0}
 .section{display:none}.section.active{display:block}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end}
-label{font-weight:900;font-size:13px;display:block;margin-bottom:7px}
-input,select{width:100%;padding:12px;background:#071426;color:white;border:1px solid var(--border);border-radius:10px}
-button{padding:12px 16px;border:0;border-radius:10px;background:#16a34a;color:white;font-weight:900;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.title{font-size:22px;font-weight:900;margin:18px 0 10px}
-.orange{color:var(--orange)}
-.badge{padding:7px 10px;border-radius:8px;font-size:12px;font-weight:900;display:inline-block}
-.up{background:rgba(54,243,123,.15);color:var(--green)}
-.down{background:rgba(255,92,102,.15);color:#ff8d94}
-.warn{background:rgba(255,176,32,.15);color:#ffd991}
-.neutral{background:rgba(78,163,255,.15);color:#a9ccff}
-.head{display:flex;justify-content:space-between;gap:10px}
-.symbol{font-size:20px;font-weight:900}
-.price{font-size:26px;font-weight:900;margin-top:5px}
-.mini{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-top:1px solid var(--border)}
-.cell{padding:10px;border-bottom:1px solid var(--border)}
-.cell span{display:block;color:var(--muted);font-size:12px;font-weight:900;margin-bottom:5px}
-.signal{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:10px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.btnRed{background:#b91c1c}.btnBlue{background:#1d4ed8}.btnOrange{background:#ea580c}
-.empty{border:1px dashed var(--border);padding:15px;border-radius:12px;color:#b9c9e4}
-.apiNote{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.35);padding:12px;border-radius:12px;color:#ffd991}
-@media(max-width:900px){.grid,.grid2,.controls,.tabs{grid-template-columns:1fr}}
+input,select{width:100%;padding:12px;background:#071426;color:white;border:1px solid #29415f;border-radius:10px}
+button{padding:12px 16px;border:0;border-radius:10px;background:#16a34a;color:white;font-weight:900;cursor:pointer}
+label{font-weight:900;font-size:13px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end}
+.green{color:#36f37b}.orange{color:#ffb020}
+.badge{padding:7px 10px;border-radius:8px;font-size:12px;font-weight:900}
+.up{background:#123d25;color:#36f37b}.down{background:#3d1212;color:#ff7777}.warn{background:#3d2e12;color:#ffcc66}
+.price{font-size:26px;font-weight:900}
+.small{color:#9fb4d1;font-size:13px}
+@media(max-width:900px){.grid,.tabs,.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1><span class="green">YATIRIM</span> PANELİ PRO</h1>
-<div class="sub">Kripto • BIST • Fon • Halka Arz | Render backend bağlantılı</div>
+<h1>YATIRIM PANELİ PRO</h1>
+<div class="small">Kripto • BIST • Fon • Halka Arz</div>
 
 <div class="tabs">
-  <div class="tab active" onclick="tab('crypto',this)">🟢 KRİPTO</div>
-  <div class="tab" onclick="tab('bist',this)">🔵 BIST</div>
-  <div class="tab" onclick="tab('fund',this)">🟡 FON</div>
-  <div class="tab" onclick="tab('ipo',this)">🟣 HALKA ARZ</div>
+<div class="tab active" onclick="tab('crypto',this)">🟢 KRİPTO</div>
+<div class="tab" onclick="tab('bist',this)">🔵 BIST</div>
+<div class="tab" onclick="tab('fon',this)">🟡 FON</div>
+<div class="tab" onclick="tab('arz',this)">🟣 HALKA ARZ</div>
 </div>
 
 <section id="crypto" class="section active">
-  <div class="box">
-    <div class="title green">KRİPTO OTOMATİK RADAR</div>
-    <div class="controls">
-      <div><label>Toplam TL</label><input id="cryptoAmount" value="1000"></div>
-      <div><label>Risk Modu</label><select id="cryptoRisk"><option value="normal">Normal</option><option value="aggressive" selected>Agresif 24s</option><option value="crazy">Çok Agresif</option></select></div>
-      <div><label>Manuel Coin</label><input id="cryptoSymbol" placeholder="Boş bırak = otomatik"></div>
-      <button onclick="loadCrypto()">Analiz Et</button>
-    </div>
-  </div>
+<div class="box">
+<h2 class="green">KRİPTO OTOMATİK RADAR</h2>
+<div class="controls">
+<div><label>Toplam TL</label><input id="amount" value="1000"></div>
+<div><label>Risk</label><select id="risk"><option value="normal">Normal</option><option value="agresif" selected>Agresif</option><option value="cok">Çok Agresif</option></select></div>
+<div><label>Coin ara</label><input id="coinSearch" placeholder="Boş bırak = otomatik"></div>
+<button onclick="loadCrypto()">Analiz Et</button>
+</div>
+</div>
 
-  <div class="grid2">
-    <div><div class="title orange">BEKLEYEN ALIŞ EMİRLERİ</div><div id="pending" class="grid"></div></div>
-    <div><div class="title green">AKTİF İŞLEMLER</div><div id="active" class="grid"></div></div>
-  </div>
+<h2 class="orange">BEKLEYEN ALIŞ EMİRLERİ</h2>
+<div id="pending"></div>
 
-  <div class="title green">OTOMATİK KRİPTO ÖNERİLERİ</div>
-  <div id="cryptoCards" class="grid"></div>
+<h2 class="green">AKTİF İŞLEMLER</h2>
+<div id="active"></div>
+
+<h2 class="green">OTOMATİK KRİPTO ÖNERİLERİ</h2>
+<div id="coins" class="grid"></div>
 </section>
 
 <section id="bist" class="section">
-  <div class="box">
-    <div class="title green">BIST HİSSE RADAR</div>
-    <div class="apiNote">BIST canlı veri için lisanslı API gerekir. Şu an demo analiz üretir.</div><br>
-    <div class="controls">
-      <div><label>Toplam TL</label><input id="bistAmount" value="1000"></div>
-      <div><label>Risk</label><select id="bistRisk"><option>Normal</option><option>Agresif</option></select></div>
-      <div><label>Hisseler</label><input id="bistSymbols" value="THYAO,ASELS,KCHOL,SISE,TUPRS,BIMAS"></div>
-      <button class="btnBlue" onclick="loadBist()">Hisse Analiz Et</button>
-    </div>
-  </div>
-  <div id="bistCards" class="grid"></div>
+<div class="box">
+<h2 class="green">BIST HİSSE RADAR</h2>
+<p class="small">Demo mod. Canlı BIST için lisanslı veri gerekir.</p>
+<button onclick="loadBist()">Hisse Analiz Et</button>
+</div>
+<div id="bistCards" class="grid"></div>
 </section>
 
-<section id="fund" class="section">
-  <div class="box">
-    <div class="title green">FON / TEFAS PANELİ</div>
-    <div class="apiNote">Fonlar günlük fiyatlanır. Şu an demo portföy dağılımı üretir.</div><br>
-    <div class="controls">
-      <div><label>Toplam TL</label><input id="fundAmount" value="1000"></div>
-      <div><label>Risk</label><select id="fundRisk"><option value="low">Düşük</option><option value="mid" selected>Orta</option><option value="high">Yüksek</option></select></div>
-      <div><label>Fonlar</label><input id="fundSymbols" value="AFT,YAY,MAC,IIH,TI2"></div>
-      <button onclick="loadFund()">Fon Oluştur</button>
-    </div>
-  </div>
-  <div id="fundCards" class="grid"></div>
+<section id="fon" class="section">
+<div class="box">
+<h2 class="green">FON / TEFAS PANELİ</h2>
+<p class="small">Demo mod. Fonlar günlük fiyatlanır.</p>
+<button onclick="loadFon()">Fon Oluştur</button>
+</div>
+<div id="fonCards" class="grid"></div>
 </section>
 
-<section id="ipo" class="section">
-  <div class="box">
-    <div class="title green">HALKA ARZ KARAR SİSTEMİ</div>
-    <div class="controls">
-      <div><label>Şirket</label><input id="ipoName" placeholder="Şirket adı"></div>
-      <div><label>Sektör</label><input id="ipoSector" placeholder="Teknoloji, enerji..."></div>
-      <div><label>Dağıtım</label><select id="ipoDist"><option value="equal">Eşit</option><option value="proportional">Oransal</option></select></div>
-      <button class="btnOrange" onclick="analyzeIpo()">Analiz Et</button>
-    </div>
-  </div>
-  <div id="ipoResult" class="grid"></div>
+<section id="arz" class="section">
+<div class="box">
+<h2 class="green">HALKA ARZ KARAR SİSTEMİ</h2>
+<input id="arzAd" placeholder="Şirket adı">
+<br><br>
+<input id="sektor" placeholder="Sektör">
+<br><br>
+<button onclick="analizArz()">Analiz Et</button>
+</div>
+<div id="arzSonuc"></div>
 </section>
 </div>
 
 <script>
-const API="https://yatirim-d2i2.onrender.com";
-
 let pending=JSON.parse(localStorage.getItem("pending")||"[]");
 let active=JSON.parse(localStorage.getItem("active")||"[]");
 
 function tab(id,el){
- document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
- el.classList.add("active");
+document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
 }
 
-function fmt(n,d=4){n=Number(n);return Number.isFinite(n)?n.toLocaleString("tr-TR",{maximumFractionDigits:d}):"-"}
-function pct(n){n=Number(n);return Number.isFinite(n)?(n>0?"+":"")+n.toFixed(2)+"%":"-"}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fmt(n,d=6){return Number(n).toLocaleString("tr-TR",{maximumFractionDigits:d})}
 function save(){localStorage.setItem("pending",JSON.stringify(pending));localStorage.setItem("active",JSON.stringify(active))}
-
-async function getJson(url,opt){
- const r=await fetch(url,opt);
- const j=await r.json();
- if(!j.ok)throw new Error(j.error||"API hatası");
- return j.data;
-}
-
-function cryptoCard(c){
- const s=c.signal;
- return `<div class="card">
- <div class="head"><div><div class="symbol">${c.symbol}</div><div class="price">${fmt(c.lastPrice,8)} TRY</div></div><span class="badge ${c.changePercent>=0?'up':'down'}">${pct(c.changePercent)}</span></div>
- <div class="mini">
-  <div class="cell"><span>Önerilen TL</span><b>${fmt(c.allocatedAmount,2)}</b></div>
-  <div class="cell"><span>Limit Alış</span><b>${fmt(s.buyLimit,8)}</b></div>
-  <div class="cell"><span>Kâr 1</span><b>${fmt(s.take1,8)}</b></div>
-  <div class="cell"><span>Kâr 2</span><b>${fmt(s.take2,8)}</b></div>
-  <div class="cell"><span>Stop</span><b>${fmt(s.stop,8)}</b></div>
-  <div class="cell"><span>Skor</span><b>${s.score}</b></div>
- </div>
- <div class="signal"><b>${s.action}</b><br>${s.reason}</div>
- <div class="actions">
-  <button class="btnOrange" onclick="addPending('${c.symbol}',${s.buyLimit},${c.allocatedAmount},${s.take1},${s.take2},${s.stop})">Alış Emri Yazdım</button>
-  <button class="btnBlue" onclick="document.getElementById('cryptoSymbol').value='${c.symbol}';loadCrypto()">Tek Analiz</button>
- </div>
- </div>`
-}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 
 async function loadCrypto(){
- try{
-  let q=new URLSearchParams({
-   amount:document.getElementById("cryptoAmount").value,
-   risk:document.getElementById("cryptoRisk").value,
-   symbol:document.getElementById("cryptoSymbol").value.trim()
-  });
-  const data=await getJson(API+"/api/crypto?"+q);
-  document.getElementById("cryptoCards").innerHTML=data.map(cryptoCard).join("");
-  renderOrders();
- }catch(e){
-  document.getElementById("cryptoCards").innerHTML=`<div class="apiNote">${e.message}</div>`;
- }
+let amount=Number(document.getElementById("amount").value||1000);
+let risk=document.getElementById("risk").value;
+let search=document.getElementById("coinSearch").value.toLowerCase().trim();
+
+let count=risk==="cok"?2:3;
+let url="https://api.coingecko.com/api/v3/coins/markets?vs_currency=try&order=volume_desc&per_page=50&page=1&sparkline=false&price_change_percentage=24h";
+
+try{
+let res=await fetch(url);
+let data=await res.json();
+
+if(search){
+data=data.filter(x=>x.symbol.toLowerCase().includes(search)||x.name.toLowerCase().includes(search));
 }
 
-function addPending(symbol,limit,amount,take1,take2,stop){
- pending.push({id:uid(),symbol,limit,amount,qty:amount/limit,take1,take2,stop});
- save();renderOrders();
+data=data
+.filter(x=>x.current_price && x.price_change_percentage_24h!==null)
+.sort((a,b)=>b.total_volume-a.total_volume)
+.slice(0,count);
+
+let weights=count===2?[0.6,0.4]:[0.5,0.3,0.2];
+
+document.getElementById("coins").innerHTML=data.map((c,i)=>{
+let price=c.current_price;
+let change=c.price_change_percentage_24h||0;
+let buy=price*(change>5?0.98:0.995);
+let tp1=buy*1.06;
+let tp2=buy*1.12;
+let stop=buy*0.94;
+let alloc=amount*weights[i];
+
+let action=change>5?"GİRİŞ ADAYI":change>0?"İZLE":"BEKLE";
+let cls=change>=0?"up":"down";
+
+return `
+<div class="card">
+<div style="display:flex;justify-content:space-between">
+<div>
+<h2>${c.symbol.toUpperCase()} / TRY</h2>
+<div class="price">${fmt(price,6)} TL</div>
+</div>
+<span class="badge ${cls}">${change.toFixed(2)}%</span>
+</div>
+<p>Önerilen Tutar: <b>${fmt(alloc,2)} TL</b></p>
+<p>Limit Alış: <b>${fmt(buy,6)}</b></p>
+<p>Kâr 1: <b>${fmt(tp1,6)}</b></p>
+<p>Kâr 2: <b>${fmt(tp2,6)}</b></p>
+<p>Stop: <b>${fmt(stop,6)}</b></p>
+<p class="green"><b>${action}</b></p>
+<button onclick="addPending('${c.symbol.toUpperCase()}',${buy},${alloc},${tp1},${tp2},${stop})">Alış Emri Yazdım</button>
+</div>`;
+}).join("");
+
+renderOrders();
+}catch(e){
+document.getElementById("coins").innerHTML=`<div class="card orange">Veri alınamadı: ${e.message}</div>`;
+}
+}
+
+function addPending(symbol,buy,amount,tp1,tp2,stop){
+pending.push({id:uid(),symbol,buy,amount,tp1,tp2,stop,qty:amount/buy});
+save();renderOrders();
 }
 
 function renderOrders(){
- document.getElementById("pending").innerHTML=pending.length?pending.map(o=>`
- <div class="card">
-  <div class="symbol">${o.symbol}</div>
-  <div class="price">${fmt(o.limit,8)}</div>
-  <span class="badge warn">EMİR BEKLİYOR</span>
-  <div class="mini">
-   <div class="cell"><span>Tutar</span><b>${fmt(o.amount,2)} TL</b></div>
-   <div class="cell"><span>Adet</span><b>${fmt(o.qty,4)}</b></div>
-  </div>
-  <div class="actions">
-   <button onclick="fill('${o.id}')">Alım Gerçekleşti</button>
-   <button class="btnRed" onclick="cancel('${o.id}')">İptal</button>
-  </div>
- </div>`).join(""):`<div class="empty">Bekleyen kripto emri yok.</div>`;
+document.getElementById("pending").innerHTML=pending.length?pending.map(o=>`
+<div class="card">
+<h3>${o.symbol} Bekleyen Alış</h3>
+<p>Emir: <b>${fmt(o.buy,6)}</b></p>
+<p>Tutar: <b>${fmt(o.amount,2)} TL</b></p>
+<button onclick="fill('${o.id}')">Alım Gerçekleşti</button>
+<button style="background:#b91c1c" onclick="cancel('${o.id}')">İptal</button>
+</div>`).join(""):`<div class="card small">Bekleyen emir yok.</div>`;
 
- document.getElementById("active").innerHTML=active.length?active.map(o=>`
- <div class="card">
-  <div class="symbol">${o.symbol} Aktif</div>
-  <div class="mini">
-   <div class="cell"><span>Giriş</span><b>${fmt(o.limit,8)}</b></div>
-   <div class="cell"><span>Tutar</span><b>${fmt(o.amount,2)} TL</b></div>
-   <div class="cell"><span>Kâr 1</span><b>${fmt(o.take1,8)}</b></div>
-   <div class="cell"><span>Stop</span><b>${fmt(o.stop,8)}</b></div>
-  </div>
-  <button class="btnBlue" onclick="closeTrade('${o.id}')">Sattım / Kapat</button>
- </div>`).join(""):`<div class="empty">Aktif kripto işlem yok.</div>`;
+document.getElementById("active").innerHTML=active.length?active.map(o=>`
+<div class="card">
+<h3>${o.symbol} Aktif İşlem</h3>
+<p>Giriş: <b>${fmt(o.buy,6)}</b></p>
+<p>Kâr 1: <b>${fmt(o.tp1,6)}</b></p>
+<p>Kâr 2: <b>${fmt(o.tp2,6)}</b></p>
+<p>Stop: <b>${fmt(o.stop,6)}</b></p>
+<button onclick="closeTrade('${o.id}')">Sattım / Kapat</button>
+</div>`).join(""):`<div class="card small">Aktif işlem yok.</div>`;
 }
 
-function fill(id){let i=pending.findIndex(x=>x.id===id);if(i>-1){active.push(pending[i]);pending.splice(i,1);save();renderOrders()}}
+function fill(id){
+let i=pending.findIndex(x=>x.id===id);
+if(i>-1){active.push(pending[i]);pending.splice(i,1);save();renderOrders();}
+}
 function cancel(id){pending=pending.filter(x=>x.id!==id);save();renderOrders()}
 function closeTrade(id){active=active.filter(x=>x.id!==id);save();renderOrders()}
 
-async function loadBist(){
- try{
-  let q=new URLSearchParams({
-   amount:document.getElementById("bistAmount").value,
-   symbols:document.getElementById("bistSymbols").value
-  });
-  const data=await getJson(API+"/api/bist?"+q);
-  document.getElementById("bistCards").innerHTML=data.map(c=>`
-  <div class="card">
-   <div class="symbol">${c.symbol}</div>
-   <div class="price">${fmt(c.lastPrice,2)} TL</div>
-   <div class="mini">
-    <div class="cell"><span>Önerilen TL</span><b>${fmt(c.allocatedAmount,2)}</b></div>
-    <div class="cell"><span>Limit</span><b>${fmt(c.signal.buyLimit,2)}</b></div>
-    <div class="cell"><span>Hedef</span><b>${fmt(c.signal.take1,2)} / ${fmt(c.signal.take2,2)}</b></div>
-    <div class="cell"><span>Stop</span><b>${fmt(c.signal.stop,2)}</b></div>
-   </div>
-   <div class="signal">${c.signal.reason}</div>
-  </div>`).join("");
- }catch(e){document.getElementById("bistCards").innerHTML=`<div class="apiNote">${e.message}</div>`}
+function loadBist(){
+let data=[
+["THYAO",305.95],["ASELS",150.20],["KCHOL",188.10]
+];
+document.getElementById("bistCards").innerHTML=data.map(x=>{
+let buy=x[1]*0.99;
+return `<div class="card"><h2>${x[0]}</h2><div class="price">${fmt(x[1],2)} TL</div><p>Limit: ${fmt(buy,2)}</p><p>Hedef: ${fmt(buy*1.06,2)}</p><p>Stop: ${fmt(buy*0.95,2)}</p><p class="small">Demo veri</p></div>`
+}).join("");
 }
 
-async function loadFund(){
- try{
-  let q=new URLSearchParams({
-   amount:document.getElementById("fundAmount").value,
-   symbols:document.getElementById("fundSymbols").value,
-   risk:document.getElementById("fundRisk").value
-  });
-  const data=await getJson(API+"/api/fon?"+q);
-  document.getElementById("fundCards").innerHTML=data.map(f=>`
-  <div class="card">
-   <div class="symbol">${f.symbol}</div>
-   <div class="price">${fmt(f.allocatedAmount,2)} TL</div>
-   <div class="signal">${f.reason}</div>
-  </div>`).join("");
- }catch(e){document.getElementById("fundCards").innerHTML=`<div class="apiNote">${e.message}</div>`}
+function loadFon(){
+let data=[["AFT",500],["YAY",250],["MAC",150],["IIH",100]];
+document.getElementById("fonCards").innerHTML=data.map(x=>`
+<div class="card"><h2>${x[0]}</h2><div class="price">${x[1]} TL</div><p class="small">Demo fon dağılımı</p></div>
+`).join("");
 }
 
-async function analyzeIpo(){
- try{
-  const data=await getJson(API+"/api/ipo",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    name:document.getElementById("ipoName").value,
-    sector:document.getElementById("ipoSector").value,
-    distribution:document.getElementById("ipoDist").value,
-    size:"mid"
-   })
-  });
-  document.getElementById("ipoResult").innerHTML=`
-  <div class="card">
-   <div class="symbol">${data.name}</div>
-   <div class="price">Skor: ${data.score}</div>
-   <span class="badge ${data.score>=75?'up':data.score>=60?'warn':'down'}">${data.decision}</span>
-   <div class="signal">${data.note}</div>
-  </div>`;
- }catch(e){document.getElementById("ipoResult").innerHTML=`<div class="apiNote">${e.message}</div>`}
+function analizArz(){
+let ad=document.getElementById("arzAd").value||"Yeni Halka Arz";
+let sektor=document.getElementById("sektor").value||"Belirtilmedi";
+let skor=sektor.toLowerCase().includes("teknoloji")?82:68;
+let karar=skor>75?"KATIL":"AZ TUTARLA KATIL";
+document.getElementById("arzSonuc").innerHTML=`<div class="card"><h2>${ad}</h2><div class="price">Skor: ${skor}</div><p class="green">${karar}</p></div>`;
 }
 
 loadCrypto();
