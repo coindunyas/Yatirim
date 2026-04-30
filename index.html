@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yatırım Paneli PRO</title>
+<style>
+:root{--bg:#050b15;--panel:#0f1d32;--border:#29415f;--text:#e7f0ff;--muted:#8fa6c7;--green:#36f37b;--blue:#4ea3ff;--orange:#ffb020;--red:#ff5c66}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top left,rgba(54,243,123,.16),transparent 25%),radial-gradient(circle at top right,rgba(78,163,255,.18),transparent 30%),linear-gradient(180deg,#06101e,#050b15);color:var(--text);min-height:100vh}.wrap{max-width:1450px;margin:auto;padding:18px}.top{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:18px}h1{margin:0;font-size:30px;text-transform:uppercase}.accent{color:var(--green)}.sub{color:#b9c9e4;margin-top:8px;font-size:14px}.statusbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(15,29,50,.88);border:1px solid var(--border);border-radius:16px;padding:12px}.status-item span{display:block;color:var(--muted);font-size:12px;font-weight:800}.status-item strong{display:block;margin-top:4px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.tab{padding:14px;border-radius:14px;background:rgba(15,29,50,.88);border:1px solid var(--border);cursor:pointer;font-weight:900;text-align:center;color:#cfe0ff}.tab.active{border-color:var(--green);color:var(--green);box-shadow:0 0 22px rgba(54,243,123,.12)}.section{display:none}.section.active{display:block}.box,.card{background:linear-gradient(180deg,rgba(19,34,58,.95),rgba(10,22,39,.95));border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 35px rgba(0,0,0,.28)}.box{padding:16px;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{padding:16px;position:relative;overflow:hidden}h2{margin:0 0 12px;font-size:21px;text-transform:uppercase}.greenText{color:var(--green)}.orangeText{color:var(--orange)}.muted{color:var(--muted);font-size:13px;line-height:1.5}.controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end}label{display:block;font-size:13px;font-weight:900;color:#dbeafe;margin-bottom:7px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(143,166,199,.45);background:rgba(5,13,26,.66);color:var(--text);outline:none}button{border:1px solid transparent;border-radius:10px;padding:12px 14px;color:white;font-weight:900;cursor:pointer;background:#111827}.btnGreen{background:linear-gradient(180deg,#1fb45d,#116d39)}.btnBlue{background:linear-gradient(180deg,#1d4ed8,#12306e)}.btnOrange{background:rgba(234,88,12,.18);border-color:rgba(255,176,32,.65);color:#ffd991}.btnRed{background:rgba(220,38,38,.16);border-color:rgba(255,92,102,.65);color:#ffd0d4}.badge{padding:7px 10px;border-radius:8px;font-size:12px;font-weight:900;display:inline-block}.up{background:rgba(54,243,123,.15);color:var(--green);border:1px solid rgba(54,243,123,.28)}.down{background:rgba(255,92,102,.13);color:#ff8d94;border:1px solid rgba(255,92,102,.28)}.neutral{background:rgba(78,163,255,.14);color:#a9ccff;border:1px solid rgba(78,163,255,.28)}.warn{background:rgba(255,176,32,.14);color:#ffd991;border:1px solid rgba(255,176,32,.28)}.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.symbol{font-size:21px;font-weight:900}.price{font-size:28px;font-weight:900;margin-top:5px}.mini{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0;border-top:1px solid rgba(143,166,199,.22);border-bottom:1px solid rgba(143,166,199,.22)}.cell{padding:12px;border-right:1px solid rgba(143,166,199,.18);border-bottom:1px solid rgba(143,166,199,.12)}.cell:nth-child(2n){border-right:0}.cell span{display:block;color:var(--muted);font-size:12px;font-weight:900;text-transform:uppercase;margin-bottom:6px}.wide{grid-column:span 2}.signal{border:1px solid rgba(143,166,199,.25);border-radius:12px;padding:12px;margin-top:12px;background:rgba(5,13,26,.28)}.signal-title{font-weight:900;color:var(--green);margin-bottom:5px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.empty{padding:16px;color:#b9c9e4;background:rgba(15,29,50,.62);border:1px dashed rgba(143,166,199,.38);border-radius:14px}.apiNote{padding:12px;border:1px solid rgba(255,176,32,.35);background:rgba(255,176,32,.10);border-radius:12px;color:#ffd991;font-size:13px;line-height:1.45}.footer{margin-top:18px;padding-top:12px;border-top:1px solid rgba(143,166,199,.18);display:flex;justify-content:space-between;color:var(--muted);font-size:12px}@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr 1fr}.tabs{grid-template-columns:1fr 1fr}.top{grid-template-columns:1fr}}@media(max-width:700px){.wrap{padding:12px}.grid,.grid2,.controls,.actions,.tabs{grid-template-columns:1fr}.statusbar{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1><span class="accent">Yatırım</span> Paneli PRO</h1><div class="sub">Kripto • BIST • Fon • Halka Arz | Render backend bağlantılı</div></div>
+    <div class="statusbar"><div class="status-item"><span>Sistem</span><strong style="color:var(--green)">● AKTİF</strong></div><div class="status-item"><span>Saat</span><strong id="clock">-</strong></div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('crypto',this)">🟢 KRİPTO</div>
+    <div class="tab" onclick="showTab('bist',this)">🔵 BIST</div>
+    <div class="tab" onclick="showTab('fund',this)">🟡 FON</div>
+    <div class="tab" onclick="showTab('ipo',this)">🟣 HALKA ARZ</div>
+  </div>
+
+  <section id="crypto" class="section active">
+    <div class="box">
+      <h2 class="greenText">Kripto Otomatik Radar</h2>
+      <div class="controls">
+        <div><label>Toplam TL</label><input id="cryptoAmount" type="number" value="1000"></div>
+        <div><label>Risk Modu</label><select id="cryptoRisk"><option value="normal">Normal</option><option value="aggressive" selected>Agresif 24s</option><option value="crazy">Çok Agresif</option></select></div>
+        <div><label>Manuel Coin</label><input id="cryptoSymbol" placeholder="Boş bırak = otomatik"></div>
+        <button class="btnGreen" onclick="loadCrypto()">Analiz Et</button>
+      </div>
+    </div>
+    <div class="grid2"><div><h2 class="orangeText">Bekleyen Alış Emirleri</h2><div id="cryptoPending" class="grid"></div></div><div><h2 class="greenText">Aktif İşlemler</h2><div id="cryptoActive" class="grid"></div></div></div>
+    <h2 class="greenText">Otomatik Kripto Önerileri</h2><div id="cryptoCards" class="grid"></div>
+  </section>
+
+  <section id="bist" class="section">
+    <div class="box">
+      <h2 class="greenText">BIST Hisse Radar</h2>
+      <div class="apiNote">Canlı BIST için lisanslı API gerekir. API bağlanana kadar backend demo veri döndürür.</div>
+      <div class="controls" style="margin-top:12px">
+        <div><label>Toplam TL</label><input id="bistAmount" type="number" value="1000"></div>
+        <div><label>Risk Modu</label><select id="bistRisk"><option value="normal">Normal</option><option value="aggressive" selected>Agresif</option></select></div>
+        <div><label>Hisse Kodları</label><input id="bistSymbols" value="THYAO,ASELS,KCHOL,SISE,TUPRS,BIMAS,EREGL"></div>
+        <button class="btnBlue" onclick="loadBist()">Hisse Analiz Et</button>
+      </div>
+    </div>
+    <h2 class="greenText">BIST Önerileri</h2><div id="bistCards" class="grid"></div>
+  </section>
+
+  <section id="fund" class="section">
+    <div class="box">
+      <h2 class="greenText">Fon / TEFAS Analiz Paneli</h2>
+      <div class="apiNote">Fonlar günlük fiyatlanır. Backend demo veriyle portföy dağılımı üretir; TEFAS/API adaptörü sonradan bağlanır.</div>
+      <div class="controls" style="margin-top:12px">
+        <div><label>Toplam TL</label><input id="fundAmount" type="number" value="1000"></div>
+        <div><label>Risk Profili</label><select id="fundRisk"><option value="low">Düşük Risk</option><option value="mid" selected>Orta Risk</option><option value="high">Yüksek Risk</option></select></div>
+        <div><label>Fon Kodları</label><input id="fundSymbols" value="AFT,YAY,MAC,IIH,TI2,NNF"></div>
+        <button class="btnGreen" onclick="loadFund()">Fon Portföyü Oluştur</button>
+      </div>
+    </div>
+    <h2 class="greenText">Fon Portföy Önerisi</h2><div id="fundCards" class="grid"></div>
+  </section>
+
+  <section id="ipo" class="section">
+    <div class="box">
+      <h2 class="greenText">Halka Arz Karar Sistemi</h2>
+      <div class="grid2">
+        <div><label>Şirket / Halka Arz Adı</label><input id="ipoName" placeholder="Örn: ABC Şirketi"></div>
+        <div><label>Sektör</label><input id="ipoSector" placeholder="Teknoloji, enerji, gıda..."></div>
+        <div><label>Dağıtım Tipi</label><select id="ipoDist"><option value="equal">Eşit Dağıtım</option><option value="proportional">Oransal Dağıtım</option></select></div>
+        <div><label>Arz Büyüklüğü</label><select id="ipoSize"><option value="small">Küçük</option><option value="mid" selected>Orta</option><option value="large">Büyük</option></select></div>
+      </div>
+      <div style="margin-top:12px"><button class="btnOrange" onclick="analyzeIpo()">Halka Arz Analiz Et</button></div>
+    </div>
+    <h2 class="greenText">Halka Arz Sonucu</h2><div id="ipoResult" class="grid"></div>
+  </section>
+
+  <div class="footer"><span>Yatırım tavsiyesi değildir. Emirleri kullanıcı manuel girer.</span><span>Render PRO v1.0</span></div>
+</div>
+
+<script>
+let cryptoPending=JSON.parse(localStorage.getItem('cryptoPending')||'[]');
+let cryptoActive=JSON.parse(localStorage.getItem('cryptoActive')||'[]');
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fmt(n,d=4){n=Number(n);return Number.isFinite(n)?n.toLocaleString('tr-TR',{maximumFractionDigits:d}):'-'}
+function pct(n){n=Number(n);return Number.isFinite(n)?(n>0?'+':'')+n.toFixed(2)+'%':'-'}
+function showTab(id,el){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+function save(){localStorage.setItem('cryptoPending',JSON.stringify(cryptoPending));localStorage.setItem('cryptoActive',JSON.stringify(cryptoActive))}
+async function api(path, opts){const r=await fetch(path, opts);const j=await r.json();if(!j.ok)throw Error(j.error||'API hatası');return j.data}
+function cardCrypto(x){let s=x.signal;return `<div class="card"><div class="head"><div><div class="symbol">${x.symbol}</div><div class="price">${fmt(x.lastPrice,8)} TRY</div></div><span class="badge ${x.changePercent>=0?'up':'down'}">${pct(x.changePercent)}</span></div><div class="mini"><div class="cell"><span>Önerilen TL</span><strong>${fmt(x.allocatedAmount,2)}</strong></div><div class="cell"><span>Limit Alış</span><strong>${fmt(s.buyLimit,8)}</strong></div><div class="cell"><span>Kâr 1</span><strong>${fmt(s.take1,8)}</strong></div><div class="cell"><span>Stop</span><strong>${fmt(s.stop,8)}</strong></div><div class="cell wide"><span>Skor</span><strong>${s.score}</strong></div></div><div class="signal"><div class="signal-title">${s.action}</div><div class="muted">${s.reason}</div></div><div class="actions"><button class="btnOrange" onclick="addCryptoPending('${x.symbol}',${s.buyLimit},${x.allocatedAmount},${s.take1},${s.take2},${s.stop})">Alış Emri Yazdım</button><button class="btnBlue" onclick="document.getElementById('cryptoSymbol').value='${x.symbol}';loadCrypto()">Tek Analiz</button></div></div>`}
+async function loadCrypto(){try{let q=new URLSearchParams({amount:document.getElementById('cryptoAmount').value,risk:document.getElementById('cryptoRisk').value,symbol:document.getElementById('cryptoSymbol').value.trim()});let data=await api('/api/crypto?'+q);document.getElementById('cryptoCards').innerHTML=data.map(cardCrypto).join('');renderCrypto()}catch(e){document.getElementById('cryptoCards').innerHTML=`<div class="apiNote">${e.message}</div>`}}
+function addCryptoPending(symbol,limit,amount,take1,take2,stop){cryptoPending.push({id:uid(),symbol,limit,amount,qty:amount/limit,take1,take2,stop});save();renderCrypto()}
+function renderCrypto(){document.getElementById('cryptoPending').innerHTML=cryptoPending.length?cryptoPending.map(o=>`<div class="card"><div class="head"><div><div class="symbol">${o.symbol}</div><div class="price">${fmt(o.limit,8)}</div></div><span class="badge warn">EMİR BEKLİYOR</span></div><div class="mini"><div class="cell"><span>Tutar</span><strong>${fmt(o.amount,2)} TL</strong></div><div class="cell"><span>Adet</span><strong>${fmt(o.qty,4)}</strong></div></div><div class="actions"><button class="btnGreen" onclick="fillCrypto('${o.id}')">Alım Gerçekleşti</button><button class="btnRed" onclick="cancelCrypto('${o.id}')">İptal</button></div></div>`).join(''):'<div class="empty">Bekleyen kripto emri yok.</div>';document.getElementById('cryptoActive').innerHTML=cryptoActive.length?cryptoActive.map(o=>`<div class="card"><div class="symbol">${o.symbol} Aktif</div><div class="mini"><div class="cell"><span>Giriş</span><strong>${fmt(o.limit,8)}</strong></div><div class="cell"><span>Tutar</span><strong>${fmt(o.amount,2)} TL</strong></div><div class="cell"><span>Kâr 1</span><strong>${fmt(o.take1,8)}</strong></div><div class="cell"><span>Stop</span><strong>${fmt(o.stop,8)}</strong></div></div><button class="btnBlue" onclick="closeCrypto('${o.id}')">Sattım/Kapat</button></div>`).join(''):'<div class="empty">Aktif kripto işlem yok.</div>'}
+function fillCrypto(id){let i=cryptoPending.findIndex(x=>x.id===id);if(i>-1){cryptoActive.push(cryptoPending[i]);cryptoPending.splice(i,1);save();renderCrypto()}}function cancelCrypto(id){cryptoPending=cryptoPending.filter(x=>x.id!==id);save();renderCrypto()}function closeCrypto(id){cryptoActive=cryptoActive.filter(x=>x.id!==id);save();renderCrypto()}
+function genericCard(x){let s=x.signal;return `<div class="card"><div class="head"><div><div class="symbol">${x.symbol}</div><div class="price">${fmt(x.lastPrice,2)} TL</div></div><span class="badge neutral">${s.action}</span></div><div class="mini"><div class="cell"><span>Önerilen TL</span><strong>${fmt(x.allocatedAmount,2)}</strong></div><div class="cell"><span>Limit</span><strong>${fmt(s.buyLimit,2)}</strong></div><div class="cell"><span>Hedef</span><strong>${fmt(s.take1,2)} / ${fmt(s.take2,2)}</strong></div><div class="cell"><span>Stop</span><strong>${fmt(s.stop,2)}</strong></div></div><div class="signal"><div class="signal-title">BIST ADAYI</div><div class="muted">${s.reason}</div></div></div>`}
+async function loadBist(){try{let q=new URLSearchParams({amount:document.getElementById('bistAmount').value,symbols:document.getElementById('bistSymbols').value,risk:document.getElementById('bistRisk').value});let data=await api('/api/bist?'+q);document.getElementById('bistCards').innerHTML=data.map(genericCard).join('')}catch(e){document.getElementById('bistCards').innerHTML=`<div class="apiNote">${e.message}</div>`}}
+async function loadFund(){try{let q=new URLSearchParams({amount:document.getElementById('fundAmount').value,symbols:document.getElementById('fundSymbols').value,risk:document.getElementById('fundRisk').value});let data=await api('/api/fon?'+q);document.getElementById('fundCards').innerHTML=data.map(x=>`<div class="card"><div class="head"><div><div class="symbol">${x.symbol}</div><div class="price">${fmt(x.allocatedAmount,2)} TL</div></div><span class="badge neutral">FON</span></div><div class="mini"><div class="cell"><span>Pay</span><strong>${fmt(x.weight*100,0)}%</strong></div><div class="cell"><span>Vade</span><strong>${x.horizon}</strong></div></div><div class="signal"><div class="signal-title">${x.action}</div><div class="muted">${x.reason}</div></div></div>`).join('')}catch(e){document.getElementById('fundCards').innerHTML=`<div class="apiNote">${e.message}</div>`}}
+async function analyzeIpo(){try{let body={name:document.getElementById('ipoName').value,sector:document.getElementById('ipoSector').value,distribution:document.getElementById('ipoDist').value,size:document.getElementById('ipoSize').value};let d=await api('/api/ipo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});document.getElementById('ipoResult').innerHTML=`<div class="card"><div class="head"><div><div class="symbol">${d.name}</div><div class="price">Skor: ${d.score}</div></div><span class="badge ${d.score>=75?'up':d.score>=60?'warn':'down'}">${d.decision}</span></div><div class="mini"><div class="cell"><span>Sektör</span><strong>${d.sector}</strong></div><div class="cell"><span>Plan</span><strong>${d.holdPlan}</strong></div></div><div class="signal"><div class="signal-title">HALKA ARZ KARARI</div><div class="muted">${d.note}</div></div></div>`}catch(e){document.getElementById('ipoResult').innerHTML=`<div class="apiNote">${e.message}</div>`}}
+setInterval(()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString('tr-TR'),1000);
+loadCrypto();loadBist();loadFund();renderCrypto();
+</script>
+</body>
+</html>
